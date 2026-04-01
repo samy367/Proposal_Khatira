@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Khatira Ahmedi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    margin-top: 12%;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+p {
+    font-size: 18px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 17px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes {
+    background-color: #28a745;
+}
+
+.no {
+    background-color: #dc3545;
+    position: absolute;
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-800px); opacity: 0;}
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+    <h1>Hey Khatira Ahmedi 💖</h1>
+    <p>I made something just for you... 👀</p>
+    <button onclick="start()">Start</button>
+</div>
+
+<script>
+
+function start() {
+    document.getElementById("app").innerHTML = `
+        <h1>Wait… before we continue 😌</h1>
+        <p>Answer this honestly...</p>
+        <p><b>Are you cute?</b></p>
+        <button onclick="cuteYes()">Yes 😎</button>
+        <button onclick="cuteNo()">No 🙄</button>
+    `;
+}
+
+function cuteYes() {
+    next1();
+}
+
+function cuteNo() {
+    document.getElementById("app").innerHTML = `
+        <h1>Error ❌</h1>
+        <p>Wrong answer detected 😂</p>
+        <button onclick="start()">Try Again</button>
+    `;
+}
+
+function next1() {
+    document.getElementById("app").innerHTML = `
+        <h1>Good 😌</h1>
+        <p>Because I was about to say...</p>
+        <button onclick="next2()">Continue</button>
+    `;
+}
+
+function next2() {
+    document.getElementById("app").innerHTML = `
+        <h1>Khatira ✨</h1>
+        <p>You are not just cute...</p>
+        <p>You are dangerously amazing 😍</p>
+        <button onclick="next3()">Next</button>
+    `;
+}
+
+function next3() {
+    document.getElementById("app").innerHTML = `
+        <h1>Confession Time 💬</h1>
+        <p>I tried to focus…</p>
+        <p>But you keep living in my mind rent free 😭</p>
+        <button onclick="next4()">Next</button>
+    `;
+}
+
+function next4() {
+    document.getElementById("app").innerHTML = `
+        <h1>Serious Question ⚠️</h1>
+        <p>If I were a burger 🍔</p>
+        <p>Would you choose me?</p>
+        <button onclick="burgerYes()">Yes 😍</button>
+        <button onclick="burgerNo()">No 😢</button>
+    `;
+}
+
+function burgerYes() {
+    next5();
+}
+
+function burgerNo() {
+    document.getElementById("app").innerHTML = `
+        <h1>Wow 😭</h1>
+        <p>Even burgers getting rejected...</p>
+        <button onclick="next4()">Retry</button>
+    `;
+}
+
+function next5() {
+    document.getElementById("app").innerHTML = `
+        <h1>Okay now real talk 💖</h1>
+        <p>Khatira Ahmedi...</p>
+        <p>I like you. A lot.</p>
+        <button onclick="next6()">Continue</button>
+    `;
+}
+
+function next6() {
+    document.getElementById("app").innerHTML = `
+        <h1>You make everything better 🌍</h1>
+        <p>Your smile = my happiness 😊</p>
+        <button onclick="finalQ()">Final Question</button>
+    `;
+}
+
+function finalQ() {
+    document.getElementById("app").innerHTML = `
+        <h1>Khatira Ahmedi 💕</h1>
+        <p>Will you be mine?</p>
+        <button class="yes" onclick="yes()">YES 😍</button>
+        <button class="no" id="noBtn" onmouseover="move()">NO 😢</button>
+    `;
+}
+
+function yes() {
+    document.body.innerHTML = `
+        <div class="container">
+        <h1>She said YES!!! 🎉❤️</h1>
+        <p>Mission successful 😎</p>
+        <p>Now we officially a team 💑✨</p>
+        </div>
+    `;
+    hearts();
+}
+
+function move() {
+    let btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function hearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
